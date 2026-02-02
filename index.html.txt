@@ -2,25 +2,109 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Be My Valentine?</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine? ❤️</title>
     <style>
-        body { display: flex; justify-content: center; align-items: center; height: 100vh; font-family: sans-serif; }
-        #popup { text-align: center; border: 2px solid pink; padding: 20px; border-radius: 15px; background: #fff0f5; }
-        button { padding: 10px 20px; cursor: pointer; }
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        /* Floating Hearts Animation */
+        .heart {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.6);
+            user-select: none;
+            pointer-events: none;
+            animation: float 6s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        #popup {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            z-index: 10;
+        }
+
+        h1 { color: #d63384; margin-bottom: 30px; }
+
+        .btn-container { height: 50px; position: relative; }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        #yesBtn { background-color: #ff4d6d; color: white; margin-right: 10px; }
+        #yesBtn:hover { background-color: #ff758f; transform: scale(1.1); }
+
+        #noBtn { background-color: #6c757d; color: white; position: absolute; }
+
+        #success { display: none; text-align: center; }
+        #success h1 { font-size: 3rem; animation: heartbeat 1.2s infinite; }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            15% { transform: scale(1.3); }
+            30% { transform: scale(1); }
+            45% { transform: scale(1.15); }
+            60% { transform: scale(1); }
+        }
     </style>
 </head>
 <body>
 
     <div id="popup">
-        <p>Will you be my Valentine?</p>
-        <button onclick="yes()">Yes</button>
-        <button id="no" onmouseover="moveNo()" style="position: absolute;">No</button>
+        <div id="invite">
+            <h1>Will you be my Valentine? 🌹</h1>
+            <div class="btn-container">
+                <button id="yesBtn" onclick="celebrate()">Yes!</button>
+                <button id="noBtn" onmouseover="moveNo()">No</button>
+            </div>
+        </div>
+
+        <div id="success">
+            <h1>YAY! ❤️</h1>
+            <p>I knew you'd say yes!</p>
+            <p style="font-size: 0.8rem;">(Eventually...)</p>
+        </div>
     </div>
 
     <script>
+        // Create floating background hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            heart.style.animationDuration = Math.random() * 3 + 3 + 's';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => { heart.remove(); }, 6000);
+        }
+        setInterval(createHeart, 300);
+
+        // The "Catch Me" Logic
         function moveNo() {
-            const noBtn = document.getElementById('no');
-            // Calculate random positions (keeping button inside the screen)
+            const noBtn = document.getElementById('noBtn');
             const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
             const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
             
@@ -28,8 +112,15 @@
             noBtn.style.top = y + 'px';
         }
 
-        function yes() {
-            alert('Yay! ❤️');
+        // The "Yes" Logic
+        function celebrate() {
+            document.getElementById('invite').style.display = 'none';
+            document.getElementById('success').style.display = 'block';
+            
+            // Extra confetti-like hearts
+            for(let i=0; i<50; i++) {
+                setTimeout(createHeart, i * 20);
+            }
         }
     </script>
 </body>
